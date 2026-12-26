@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jayden Groceries — fresh fruits, vegetables, herbs, freshly pressed juices and Green Label Certified produce.">
+  <meta name="theme-color" content="#176b3a">
+  <title>Jayden Groceries | Fresh from Farm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#176b3a;--deep:#104c2a;--lime:#c8ec62;--cream:#fbfaf4;--ink:#183322;--muted:#647568;--line:#e5ebdf;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}.container{width:min(1160px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0}.brand{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:800;font-size:1.35rem;line-height:1}
+    .brandmark{width:43px;height:43px;border-radius:15px 5px 15px 5px;background:var(--green);display:grid;place-items:center;color:white;font-size:25px;transform:rotate(-5deg)}
+    .brand small{display:block;color:var(--green);font:italic 600 .72rem "DM Sans";margin-top:5px}
+    nav{display:flex;align-items:center;gap:26px;color:#405448;font-weight:600;font-size:.93rem}nav a:hover{color:var(--green)}
+    .btn{border:0;border-radius:999px;padding:13px 20px;background:var(--green);color:white;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:.2s}
+    .btn:hover{background:var(--deep);transform:translateY(-1px)}.btn.light{background:white;color:var(--green);border:1px solid #dce8d8}.btn.lime{background:var(--lime);color:var(--deep)}
+    .hero{padding:48px 0 56px;overflow:hidden;background:radial-gradient(circle at 82% 15%,#e4f5bd 0,transparent 28%),linear-gradient(135deg,#f8fbef,#eaf5dd)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:40px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:#e1f0d6;color:var(--green);font-weight:700;font-size:.9rem; font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif}
+    h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.04;letter-spacing:-.055em;margin:20px 0}h1 em{font-style:normal;color:var(--green)}.hero p{font-size:1.08rem;line-height:1.7;color:var(--muted);max-width:500px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.benefits{display:flex;gap:18px;flex-wrap:wrap;color:#4c6653;font-size:.85rem;font-weight:600}.benefits span:before{content:"✓";color:var(--green);font-weight:800;margin-right:7px}
+    .hero-art{min-height:370px;border-radius:34px;position:relative;background:linear-gradient(145deg,#b7d985,#4b9a4e);overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px #315d2b20}
+    .hero-art:before{content:"";position:absolute;width:300px;height:300px;background:#f7f4d8;border-radius:50%;right:-40px;top:-70px;opacity:.45}.hero-art:after{content:"";position:absolute;width:250px;height:250px;background:#d8f1a2;border-radius:50%;left:-50px;bottom:-90px}
+    .produce-emoji{font-size:clamp(7rem,16vw,13rem);filter:drop-shadow(0 18px 12px #244b2435);z-index:1;letter-spacing:-35px}.fresh-tag{position:absolute;z-index:2;bottom:24px;left:24px;background:white;border-radius:16px;padding:14px 18px;box-shadow:0 8px 25px #173d2420;font-weight:800}.fresh-tag small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+    .hero-art .hero-img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
+    section{padding:65px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.04em;margin:8px 0}.section-head p{margin:0;color:var(--muted)}
+    .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.category{border:1px solid var(--line);background:white; max-height: 150px; max-width: 200px;box-sizing: border-box;gap: 4px;overflow: hidden;display: inline-flex ; flex-direction: column; align-items: center; justify-content: center; border-radius:20px;padding:6px 12px;text-align:center;cursor:pointer;transition:.2s}.category:hover,.category.active{border-color:#9ec58c;background:#f1f8e8;transform:translateY(-3px)}.category span{display:flex;flex: 1; align-items: center;justify-content: center;width: 80%;height: 75px;flex-shrink: 0;}.category strong{font-size:.9rem}
+    .shop-section{background:#fff}.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}.search{flex:1;min-width:220px;border:1px solid var(--line);border-radius:999px;padding:13px 18px;background:#fbfcf8;outline:none}.search:focus{border-color:#83b67b}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;padding:11px 15px;border-radius:999px;cursor:pointer;font-weight:600;color:#56695b}.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:white;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 14px 35px #18332212}.product-img{height:180px;background:linear-gradient(135deg,#eef7e3,#dceecb);display:grid;place-items:center;font-size:5rem;position:relative}
+    .product-photo{height:180px;background:linear-gradient(135deg,#eef7e3,#dceecb);display:grid;place-items:center;overflow:hidden;position:relative}
+    .product-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .product-emoji{font-size:5rem}.tag{position:absolute;top:12px;left:12px;background:#fff;border-radius:99px;padding:6px 9px;color:var(--green);font-size:.68rem;font-weight:800}.product-body{padding:16px}.product-body h3{font-size:1rem;margin:0 0 7px}.product-body p{color:var(--muted);font-size:.82rem;margin:0 0 14px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:800;color:var(--green)}.add{width:36px;height:36px;border:0;border-radius:50%;background:#e4f2d9;color:var(--green);font-size:1.3rem;font-weight:800;cursor:pointer}.add:hover{background:var(--green);color:white}
+    .standards{background:#eaf4df}.standard-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.standard-card{background:white;border-radius:26px;padding:28px;display:flex;gap:20px;align-items:center}.seal{width:90px;height:90px;flex:0 0 90px;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:2.2rem;font-weight:800}.standard-card h3{margin:0 0 8px}.standard-card p,.standard-grid p{color:var(--muted);line-height:1.7}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.contact-card{background:white;border:1px solid var(--line);border-radius:20px;padding:23px}.contact-card .icon{font-size:1.7rem}.contact-card h3{margin:12px 0 6px}.contact-card p{color:var(--muted);margin:0;line-height:1.6}
+    footer{background:var(--deep);color:white;padding:35px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-row p{color:#c4d7c8;margin:8px 0 0}.social{display:flex;gap:12px}.social a{border:1px solid #ffffff45;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+    .floating{position:fixed;bottom:20px;right:20px;z-index:30;border-radius:50px;box-shadow:0 8px 25px #123c2440}.cart-count{background:#d4f26d;color:#174a29;border-radius:99px;padding:2px 7px;font-size:.75rem;margin-left:2px}
+    .see-more-wrap{text-align:center;margin-top:28px}.see-more{border:1px solid #b9d2ad;background:#f1f8e8;color:var(--green);border-radius:999px;padding:13px 24px;font-weight:800;cursor:pointer}
+    .modal-backdrop{position:fixed;inset:0;background:#10271899;display:none;align-items:center;justify-content:center;padding:18px;z-index:60}.modal-backdrop.open{display:flex}.order-modal{width:min(700px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:25px;padding:25px;box-shadow:0 25px 80px #0003}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:15px}.modal-head h2{margin:0}.close-modal{border:0;background:#edf4e7;border-radius:50%;width:38px;height:38px;font-size:1.4rem;cursor:pointer}.order-line{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.order-line small{display:block;color:var(--muted);margin-top:4px}.qty-control{display:flex;align-items:center;gap:9px}.qty-control button{border:0;background:#e5f2df;color:var(--green);width:32px;height:32px;border-radius:50%;font-weight:900;font-size:1.1rem;cursor:pointer}.line-total{font-weight:800;white-space:nowrap}.modal-total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:800;padding:20px 0}.modal-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.btn.cancel{background:#f4f4f1;color:#526256;border:1px solid #e2e5dd}.empty-order{text-align:center;color:var(--muted);padding:35px 0}
+    .toast{position:fixed;bottom:85px;right:20px;background:#183322;color:white;padding:13px 18px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.2s;z-index:40}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){nav{gap:13px}.hero-grid{grid-template-columns:1fr 1fr;gap:22px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(3,1fr)}.product-img{height:150px}.product-photo{height:150px}.standard-grid{gap:20px}}
+    @media(max-width:620px){.nav{flex-wrap:wrap}.brand{font-size:1.15rem}.brandmark{width:36px;height:36px}nav{order:3;width:100%;justify-content:space-between;font-size:.82rem}.nav>.btn{padding:10px 13px;font-size:.82rem}.hero{padding:35px 0}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:260px;order:-1}.hero p{font-size:1rem}section{padding:48px 0}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr);gap:12px}.product-img{height:130px;font-size:4rem}.product-photo{height:130px}.product-emoji{font-size:4rem}.product-body{padding:12px}.product-body h3{font-size:.9rem}.section-head{display:block}.section-head p{margin-top:8px}.standard-grid,.contact-grid{grid-template-columns:1fr}.standard-card{padding:20px}.fresh-tag{bottom:14px;left:14px}.floating{bottom:14px;right:14px}.benefits{gap:10px}}
+  </style>
+<style>.database-notice{background:#fff4d7;padding:18px;border-radius:14px;color:#57451a;line-height:1.6}</style></head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home"><span class="brandmark">♧</span><span>Jayden Groceries<small style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;">Safe, Good Quality Produce Everyday</small></span></a>
+    <nav><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#standards">Our Standards</a><a href="#contact">Contact</a></nav>
+    <a class="btn" href="#shop">Browse Fresh Picks ↗</a>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">🌱 Freshness you can feel</span>
+        <h1>Good food.<br><em>Healthy living.</em></h1>
+        <p>Fresh fruits, vegetables, herbs and refreshing juices—carefully selected to bring a little more goodness to your family's table.</p>
+        <div class="hero-actions"><a class="btn" href="#shop">Explore our produce →</a><a class="btn light" href="#contact">Find our shop</a></div>
+        <div class="benefits"><span>Fresh selections</span><span>Quality you can trust</span><span>Safe produce for the family</span></div>
+      </div>
+      <div class="hero-art"><img src="Image/Veggies1.jpg" alt="Fresh Veggies" class="hero-img"><div class="fresh-tag">Grown with precision <small>Fresh from farm, packed with care</small></div></div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Shop by goodness</span><h2>What are you having for your table?</h2><p>Find your fresh favourites by category.</p></div></div>
+      <div class="categories">
+        <button class="category active" data-category="All"><span><img src="Image/All products.png" alt="All Produce" width="100%" height="100%"></span><strong>All Produce</strong></button>
+        <button class="category" data-category="Fruits"><span><img src="Image/Fruit pack.png" alt="Fresh Fruits" height="100%" width="100%"></span><strong>Fresh Fruits</strong></button>
+        <button class="category" data-category="Vegetables"><span><img src="Image/Vegetable pack.png" alt="Fresh Vegetables" height="100%" width="100%"></span><strong>Vegetables</strong></button>
+        <button class="category" data-category="Herbs"><span><img src="Image/Herbs pack.png" alt="Fresh Herbs" height="100%" width="100%"></span><strong>Fresh Herbs</strong></button>
+        <button class="category" data-category="Juices"><span><img src="Image/Juice pack.png" alt="Pressed Juices" height="100%" width="100%"></span><strong>Pressed Juices</strong></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop-section" id="shop">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Quality produce packed for you</span><h2>Fresh favourites</h2><p>Browse the catalogue and send your order straight to WhatsApp.</p></div></div>
+      <div class="tools"><input id="search" class="search" type="search" placeholder="Search fruits, vegetables, herbs…"><div class="filters" id="filters"></div></div>
+      <div class="products" id="products"></div>
+      <p id="empty" style="display:none;color:var(--muted)">No products match your search. Try another name or category.</p>
+      <div class="see-more-wrap" id="seeMoreWrap"><button class="see-more" id="seeMoreBtn">See more products ↓</button></div>
+    </div>
+  </section>
+
+  <section class="standards" id="standards">
+    <div class="container standard-grid">
+      <div><span class="eyebrow">Quality matters</span><h2>Freshness with<br>confidence.</h2><p>We believe good food starts with care. Our catalogue highlights Green Label Certified fruits and vegetables where available, helping customers discover produce associated with quality and responsible practices.</p><a class="btn" href="#shop">Explore certified picks →</a></div>
+      <div class="standard-card"><div class="seal"><img src="Image/GREEN LABEL LOGO ORIGINAL.jpg" alt="Green Label Certified" height="100%" width="100%"></div><div><h3>Green Label Certified</h3><p>Look out for certified produce in our selection. Certification details and product availability can be confirmed when you order.</p></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Get in touch</span><h2>Let's get fresh.</h2><p>Visit us, get in touch or follow along for fresh updates.</p></div></div>
+      <div class="contact-grid">
+        <div class="contact-card"><span class="icon">📍</span><h3>Our location</h3><p>La Nkwantanang Madina<br>GM-001-0289<br><a href="#" id="mapLink">Add your Google Maps link</a></p></div>
+        <div class="contact-card"><span class="icon">💬</span><h3>Order on WhatsApp</h3><p>Ask about today's fresh stock and place your order.<br><a id="contactWhatsApp" href="#" class="text-link">Chat with us → +233 24 086 5212</a></p></div>
+        <div class="contact-card"><span class="icon">📲</span><h3>Follow our freshness</h3><p>Social media links coming soon.<br><a href="#" id="socialLink">Add your social profiles</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container footer-row"><div><a class="brand" href="#home"><span class="brandmark">♧</span><span style="color:white">Jayden Groceries<small style="color:#c8ec62">Safe, Good Quality Produce Everyday</small></span></a><p>Good food. Healthy living.</p></div><div class="social"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="TikTok">♪</a></div><small>© <span id="year"></span> Jayden Groceries 2027· <a href="admin.html" style="color:#c8ec62">Admin</a></small></div></footer>
+<button class="btn lime floating" id="orderBtn">View selected products <span class="cart-count" id="cartCount">0</span></button>
+<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true"><div class="order-modal"><div class="modal-head"><div><span class="eyebrow">Your selection</span><h2>Selected products</h2></div><button class="close-modal" id="closeModal">×</button></div><div id="orderItems"></div><div class="modal-total"><span>Estimated total</span><span id="orderTotal">GH₵ 0.00</span></div><div class="modal-actions"><button class="btn cancel" id="cancelOrder">Cancel order</button><button class="btn" id="whatsappOrder">Order list on WhatsApp ↗</button></div></div></div>
+<div class="toast" id="toast">Added to your order list</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const SHOP_WHATSAPP = window.JAYDEN_WHATSAPP || "233000000000";
+const ready = window.supabase && window.JAYDEN_SUPABASE_URL &&
+  !window.JAYDEN_SUPABASE_URL.includes("PASTE_") &&
+  window.JAYDEN_SUPABASE_ANON_KEY && !window.JAYDEN_SUPABASE_ANON_KEY.includes("PASTE_");
+const db = ready ? window.supabase.createClient(window.JAYDEN_SUPABASE_URL, window.JAYDEN_SUPABASE_ANON_KEY) : null;
+let catalogue=[], activeCategory="All", order={}, showAllProducts=false, categoryRows=[];
+const money=n=>"GH₵ "+Number(n).toFixed(2);
+function normalize(p){return {...p,category:p.categories?.name||p.category||"Other",certified:!!p.green_label_certified,desc:p.description||"",emoji:p.emoji||"🛍️",unit:p.unit||"each"}}
+async function loadCatalogue(){
+  if(!db){catalogue=[];document.getElementById("products").innerHTML='<p class="database-notice">Catalogue database is not connected yet. Follow the setup guide and enter your Supabase project URL and public anon/publishable key in <code>supabase-config.js</code>.</p>';document.getElementById("seeMoreWrap").style.display="none";return}
+  const [{data:products,error:pErr},{data:cats,error:cErr}]=await Promise.all([
+    db.from("products").select("id,name,description,price,unit,emoji,green_label_certified,active,image_url,categories(name)").eq("active",true).order("name"),
+    db.from("categories").select("id,name,emoji").order("name")
+  ]);
+  if(pErr||cErr){document.getElementById("products").innerHTML='<p class="database-notice">Could not load products. Check your Supabase tables and public read policies.</p>';console.error(pErr,cErr);return}
+  catalogue=(products||[]).map(normalize);categoryRows=cats||[];renderCategoryFilters();render();
+}
+function renderCategoryFilters(){
+  const filters=document.getElementById("filters");
+  filters.innerHTML='<button class="filter active" data-filter="All">All</button>'+categoryRows.map(c=>`<button class="filter" data-filter="${c.name}">${c.emoji||"🛍️"} ${c.name}</button>`).join("");
+  filters.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.filter;showAllProducts=false;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
+}
+function render(){
+  const term=document.getElementById("search").value.toLowerCase();
+  const list=catalogue.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.desc}`).toLowerCase().includes(term));
+  const shown=(showAllProducts||term||activeCategory!=="All")?list:list.slice(0,12);
+  document.getElementById("products").innerHTML=shown.map(p=>`<article class="product"><div class="product-photo"><span class="tag">${p.certified?"Green Label Certified":p.category}</span>${p.image_url?`<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">`:`<span class="product-emoji">${p.emoji}</span>`}</div><div class="product-body"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.desc)}</p><div class="price-row"><span class="price">${money(p.price)} / ${escapeHtml(p.unit)}</span><button class="add" aria-label="Add product" onclick="addItem('${p.id}')">+</button></div></div></article>`).join("");
+  document.getElementById("empty").style.display=list.length?"none":"block";
+  document.getElementById("seeMoreWrap").style.display=(!term&&activeCategory==="All"&&list.length>12)?"block":"none";
+  document.getElementById("seeMoreBtn").textContent=showAllProducts?"Show fewer products ↑":"See more products ↓";
+  document.getElementById("cartCount").textContent=Object.values(order).reduce((a,b)=>a+b,0);
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addItem(id){order[id]=(order[id]||0)+1;render();const p=catalogue.find(x=>x.id===id);const t=document.getElementById("toast");t.textContent=`${p?.name||"Product"} added`;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1400)}
+function updateQty(id,delta){order[id]=(order[id]||0)+delta;if(order[id]<=0)delete order[id];renderOrderModal();render()}
+function renderOrderModal(){
+  const entries=Object.entries(order);
+  document.getElementById("orderItems").innerHTML=entries.length?entries.map(([id,qty])=>{const p=catalogue.find(x=>x.id===id);if(!p)return "";return `<div class="order-line"><div><strong>${escapeHtml(p.name)}</strong><small>${money(p.price)} / ${escapeHtml(p.unit)}</small></div><div class="qty-control"><button onclick="updateQty('${p.id}',-1)">−</button><strong>${qty}</strong><button onclick="updateQty('${p.id}',1)">+</button></div><div class="line-total">${money(p.price*qty)}</div></div>`}).join(""):`<div class="empty-order">No products selected yet. Close this window and add products from the catalogue.</div>`;
+  const total=entries.reduce((sum,[id,qty])=>{const p=catalogue.find(x=>x.id===id);return sum+(p?p.price*qty:0)},0);
+  document.getElementById("orderTotal").textContent=money(total);document.getElementById("whatsappOrder").disabled=!entries.length;document.getElementById("whatsappOrder").style.opacity=entries.length?1:.5;
+}
+document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;showAllProducts=false;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}));
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("seeMoreBtn").addEventListener("click",()=>{showAllProducts=!showAllProducts;render()});
+const modal=document.getElementById("orderModal");
+document.getElementById("orderBtn").addEventListener("click",()=>{renderOrderModal();modal.classList.add("open")});
+document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("open"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+document.getElementById("cancelOrder").addEventListener("click",()=>{order={};render();renderOrderModal();modal.classList.remove("open")});
+document.getElementById("whatsappOrder").addEventListener("click",()=>{const entries=Object.entries(order);if(!entries.length)return;const lines=entries.map(([id,qty])=>{const p=catalogue.find(x=>x.id===id);return `${qty} × ${p.name} (${money(p.price)} / ${p.unit})`});const total=entries.reduce((s,[id,q])=>s+catalogue.find(x=>x.id===id).price*q,0);const message=`Hello Jayden Groceries! I'd like to enquire/order:\\n${lines.join("\\n")}\\nEstimated catalogue total: ${money(total)}\\nPlease confirm availability and delivery/pickup details.`;window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`,"_blank")});
+document.getElementById("contactWhatsApp").href=`https://wa.me/${SHOP_WHATSAPP}`;
+loadCatalogue();
+</script>
+</body>
+</html>

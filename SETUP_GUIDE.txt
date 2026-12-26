@@ -1,0 +1,101 @@
+JAYDEN GROCERIES — SHARED LIVE CATALOGUE SETUP (BEGINNER GUIDE)
+==============================================================
+
+What this package does
+----------------------
+- index.html is the public customer catalogue, reads active products/categories from Supabase.
+- admin.html is the admin sign-in and product/category manager.
+- supabase-config.js contains the project's public URL and anon/publishable key (safe only with the SQL security rules applied).
+- supabase_setup.sql creates the shared database, user-role table, Row Level Security policies and demo categories/products.
+
+IMPORTANT: This package is prepared, but it is NOT connected to your Supabase project yet. You must create the project and paste its URL/key into the config file. Do not publish before running the SQL and checking RLS.
+
+STEP 1 — Create a Supabase project
+----------------------------------
+1. Go to https://supabase.com and sign up/log in.
+2. Choose New project.
+3. Name it Jayden Groceries.
+4. Choose a strong database password and save it somewhere private.
+5. Choose a region close to Ghana/Africa if available (select a nearby supported region).
+6. Wait until the project finishes creating.
+
+Supabase is the shared database and login provider. Netlify or GitHub Pages hosts the web pages; Supabase stores the catalogue and secures admin access.
+
+STEP 2 — Create the database tables and security
+------------------------------------------------
+1. In your Supabase project, open SQL Editor from the left menu.
+2. Choose New query.
+3. Open the supplied supabase_setup.sql file in a text editor, select all, copy.
+4. Paste into the Supabase SQL Editor and click Run.
+5. Confirm it finishes without errors.
+This SQL creates categories, products, user profiles, default sample products and Row Level Security (RLS).
+
+STEP 3 — Copy the public connection details
+--------------------------------------------
+1. In Supabase, open Project Settings (gear) > API / API Keys (labels may vary).
+2. Copy the Project URL.
+3. Copy the public anon key or publishable key. NEVER use the service_role/secret key in the website.
+4. Open supabase-config.js in Notepad.
+5. Replace PASTE_YOUR_SUPABASE_PROJECT_URL_HERE with the URL inside quotes.
+6. Replace PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE with the public key inside quotes.
+7. Replace 233000000000 with the Jayden Groceries WhatsApp number, country code included, no + or spaces.
+8. Save the file.
+
+STEP 4 — Create your administrator account
+------------------------------------------
+1. Open admin.html in your browser locally, or after uploading the website to hosting.
+2. Enter the email and a strong password you control.
+3. Click Create account (first-time setup).
+4. If Supabase asks you to confirm email, open your email and confirm.
+5. Once registered, return to Supabase > SQL Editor > New query.
+6. Run this command, replacing YOUR-ADMIN-EMAIL with the exact email used to sign up:
+
+   update public.profiles
+   set role = 'admin'
+   where email = 'YOUR-ADMIN-EMAIL';
+
+7. Check it updated exactly one row. If it updated zero, confirm signup/email and exact address.
+8. Go to admin.html and sign in. The page should show the administrator product manager.
+
+Security notes:
+- The signup button is for account creation; new accounts get role=customer automatically.
+- Never set admin role from the browser. Only use the trusted Supabase SQL Editor to promote your own account.
+- Never share your password or service_role/secret API key.
+- The database policies allow public visitors to read active catalogue products/categories, but only admin accounts can create, edit, hide, or delete them.
+
+STEP 5 — Test before publishing
+-------------------------------
+1. Open index.html. It should display products loaded from the database.
+2. Open admin.html and sign in as your admin.
+3. Add a test product (use a clearly marked test name).
+4. Open index.html in another browser tab/device and refresh. The new product should appear.
+5. Edit the test product price, refresh the customer site, and check the price updates.
+6. Hide the test product in admin and confirm it disappears publicly.
+7. Delete the test product when finished.
+
+STEP 6 — Publish on Netlify (easy route)
+-----------------------------------------
+1. Go to https://app.netlify.com/drop and sign in.
+2. Upload the whole project folder containing index.html, admin.html, supabase-config.js.
+3. After deploy, your customer website is at the Netlify URL.
+4. Admin page URL is your Netlify URL followed by /admin.html.
+5. Keep the Supabase project active; the site depends on it.
+
+For GitHub Pages:
+1. Create a public repository for the site.
+2. Upload index.html, admin.html, supabase-config.js.
+3. Settings > Pages > Deploy from branch > main > root > Save.
+4. Customer page is your GitHub Pages URL; admin is that URL plus /admin.html.
+
+TROUBLESHOOTING
+----------------
+- No products: make sure SQL ran, config URL/key are correct, and products/categories have public SELECT policies.
+- Admin sign-in works but says not administrator: run the SQL role update for the exact email.
+- Admin cannot add/edit: check the admin profile role and RLS policies were run.
+- Signup asks for email confirmation: confirm from inbox first; some Supabase settings can disable confirmation for testing.
+- Product changes not showing: refresh the customer site; confirm product is active and saved.
+- Browser console errors: press F12 > Console and copy the error message to diagnose.
+
+NEXT IMPROVEMENTS
+-----------------
+This version manages products and categories securely. Optional next additions: image uploads to Supabase Storage, inventory quantity/stock status, delivery zones, customer order records, and admin dashboard reports.

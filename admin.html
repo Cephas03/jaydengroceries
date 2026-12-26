@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jayden Groceries | Secure Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<style>
+:root{--g:#176b3a;--ink:#183322;--bg:#fbfaf4;--line:#e5ebdf;--muted:#687568}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px "DM Sans",Arial,sans-serif}.wrap{width:min(1000px,92%);margin:32px auto}.head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}h1{color:var(--g)}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;margin:20px 0}form.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-weight:700;font-size:.9rem}input,select,textarea{width:100%;padding:12px;border:1px solid #dce5d7;border-radius:10px;margin-top:7px;font:inherit}button,.btn{border:0;border-radius:999px;padding:12px 18px;background:var(--g);color:white;font-weight:700;cursor:pointer;text-decoration:none}.secondary{background:#edf4e7;color:var(--g)}.danger{background:#a6332b}.full{grid-column:1/-1}.notice{background:#fff4d7;padding:14px;border-radius:12px;line-height:1.5}.item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}.item small{display:block;color:var(--muted);margin-top:4px}.tools{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}.status{padding:12px;border-radius:10px;background:#eaf4df;margin:12px 0}.status.error{background:#fde8e6;color:#822}.category-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}@media(max-width:600px){form.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head><body><div class="wrap"><div class="head"><div><h1>Jayden Groceries · Admin</h1><p>Secure product and category management across devices.</p></div><a class="btn secondary" href="index.html">View customer website ↗</a></div>
+<div id="configWarning" class="notice hidden">First configure <code>supabase-config.js</code> with your Supabase Project URL and public anon/publishable key.</div>
+<section class="card" id="authCard"><h2>Administrator sign in</h2><p>Use the email/password you registered with Supabase.</p><form id="authForm" class="grid"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><div class="tools full"><button type="submit">Sign in</button><button type="button" class="secondary" id="signupBtn">Create account (first-time setup)</button></div></form><div id="authStatus" class="status hidden"></div></section>
+<div id="adminPanel" class="hidden"><div class="head"><p id="signedInAs"></p><button id="logoutBtn" class="secondary">Sign out</button></div><div id="adminStatus" class="status hidden"></div>
+<section class="card"><h2 id="formTitle">Add product</h2><form id="productForm" class="grid"><label>Product name<input id="name" required placeholder="e.g. Green Apples"></label><label>Category<select id="category" required></select></label><label>Price (GH₵)<input id="price" type="number" min="0" step="0.01" required></label><label>Unit<input id="unit" required placeholder="kg, bunch, bottle, each"></label><label><span>Green Label certified</span><input id="certified" type="checkbox" style="width:auto;display:block;margin-top:12px"></label><label class="full">Description<input id="desc" placeholder="Fresh and flavourful"></label><label class="full">Choose product photograph from your computer
+<input id="photoFile" type="file" accept="image/*">
+<small style="display:block;color:#687568;margin-top:6px">Select JPG, PNG, WEBP or another browser-supported image. It will upload to Supabase Storage when you save the product.</small>
+</label>
+<div class="full" id="photoPreviewWrap" style="display:none">
+<img id="photoPreview" alt="Product photo preview" style="max-width:220px;max-height:180px;object-fit:contain;border-radius:12px;border:1px solid #e5ebdf">
+<p id="photoPreviewNote" style="color:#687568;font-size:.85rem"></p>
+</div>
+<label class="full">Product photo URL (if you are not uploading a photograph)<input id="imageUrl" type="url" placeholder="https://..."></label><div class="tools full"><button type="submit" id="saveBtn">Add product</button><button type="button" id="clearForm" class="secondary">Clear form</button></div></form></section>
+<section class="card"><h2>Categories</h2><form id="categoryForm" class="tools"><input id="newCategory" required placeholder="New category name" style="max-width:300px"><input id="categoryEmoji" value="🧺" maxlength="8" style="max-width:90px"><button type="submit">Add category</button></form><div id="categoryList"></div><p class="notice">A category can only be deleted if no products are assigned to it. Change or remove its products first.</p></section>
+<section class="card"><div class="head"><h2>Product catalogue</h2><button id="reloadBtn" class="secondary">Refresh list</button></div><div id="productList"></div></section></div></div>
+<script>
+const configured=window.supabase&&window.JAYDEN_SUPABASE_URL&&!window.JAYDEN_SUPABASE_URL.includes("PASTE_")&&window.JAYDEN_SUPABASE_ANON_KEY&&!window.JAYDEN_SUPABASE_ANON_KEY.includes("PASTE_");
+const db=configured?window.supabase.createClient(window.JAYDEN_SUPABASE_URL,window.JAYDEN_SUPABASE_ANON_KEY):null;
+let cats=[],products=[],editId=null;
+const el=id=>document.getElementById(id),showStatus=(id,msg,error=false)=>{el(id).textContent=msg;el(id).classList.remove("hidden","error");if(error)el(id).classList.add("error")};
+if(!configured)el("configWarning").classList.remove("hidden");
+async function checkSession(){if(!db)return;const {data:{session}}=await db.auth.getSession();if(session)await verifyAdmin(session)}
+async function verifyAdmin(session){const {data:profile,error}=await db.from("profiles").select("role,email").eq("id",session.user.id).single();if(error||profile?.role!=="admin"){el("adminPanel").classList.add("hidden");el("authCard").classList.remove("hidden");showStatus("authStatus","Signed in, but this account is not an administrator yet. Use the setup guide to grant admin role in Supabase SQL Editor.",true);return}el("authCard").classList.add("hidden");el("adminPanel").classList.remove("hidden");el("signedInAs").textContent="Signed in as "+profile.email+" · Administrator";await loadData()}
+el("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return showStatus("authStatus","Set up Supabase config first.",true);const {data,error}=await db.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});if(error)return showStatus("authStatus",error.message,true);await verifyAdmin(data.session)});
+el("signupBtn").addEventListener("click",async()=>{
+  if(!db)
+    return showStatus("authStatus","Set up Supabase config first.",true);
+
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  if(!email)
+    return showStatus("authStatus","Please enter your email address.",true);
+
+  if(!password)
+    return showStatus("authStatus","Please enter your password.",true);
+
+  if(!email.includes("@"))
+    return showStatus("authStatus","Please enter a valid email address.",true);
+
+  const {data,error} = await db.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if(error)
+    return showStatus("authStatus",error.message,true);
+
+  showStatus(
+    "authStatus",
+    "Account created. Check your email if confirmation is required. Then grant your account administrator privileges."
+  );
+});
+let selectedPhoto=null;
+el("photoFile").addEventListener("change",e=>{
+  selectedPhoto=e.target.files?.[0]||null;
+  if(!selectedPhoto){el("photoPreviewWrap").style.display="none";return}
+  if(!selectedPhoto.type.startsWith("image/")){selectedPhoto=null;e.target.value="";return showStatus("adminStatus","Please choose an image file.",true)}
+  el("photoPreview").src=URL.createObjectURL(selectedPhoto);
+  el("photoPreviewNote").textContent=`Selected: ${selectedPhoto.name} (${Math.round(selectedPhoto.size/1024)} KB)`;
+  el("photoPreviewWrap").style.display="block";
+});
+async function uploadProductPhoto(file){
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const path=`products/${crypto.randomUUID()}.${ext}`;
+  const {error}=await db.storage.from("product-images").upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});
+  if(error)throw error;
+  const {data}=db.storage.from("product-images").getPublicUrl(path);
+  return data.publicUrl;
+}
+el("logoutBtn").onclick=async()=>{await db.auth.signOut();el("adminPanel").classList.add("hidden");el("authCard").classList.remove("hidden")};
+async function loadData(){const [c,p]=await Promise.all([db.from("categories").select("*").order("name"),db.from("products").select("*,categories(name)").order("name")]);if(c.error||p.error)return showStatus("adminStatus",c.error?.message||p.error?.message,true);cats=c.data;products=p.data;el("category").innerHTML=cats.map(x=>`<option value="${x.id}">${x.emoji} ${escapeHtml(x.name)}</option>`).join("");el("categoryList").innerHTML=cats.map(x=>`<div class="category-row"><span>${x.emoji} ${escapeHtml(x.name)}</span><button class="danger" onclick="deleteCategory('${x.id}','${escapeHtml(x.name)}')">Delete</button></div>`).join("");el("productList").innerHTML=products.map(p=>`<div class="item"><div style="display:flex;align-items:center;gap:12px">${p.image_url?`<img src="${escapeHtml(p.image_url)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px">`:""}<div><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.categories?.name||"")} · GH₵ ${Number(p.price).toFixed(2)} / ${escapeHtml(p.unit)} ${p.green_label_certified?"· Green Label Certified":""} ${p.active?"":"· Hidden"}</small></div></div><div class="tools"><button onclick="editProduct('${p.id}')">Edit</button><button class="secondary" onclick="toggleActive('${p.id}',${p.active})">${p.active?"Hide":"Show"}</button><button class="danger" onclick="deleteProduct('${p.id}','${escapeHtml(p.name)}')">Delete</button></div></div>`).join("")||"No products yet."}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+el("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db)return showStatus("adminStatus","Supabase is not configured.",true);
+  const saveButton=el("saveBtn");saveButton.disabled=true;saveButton.textContent="Saving…";
+  try{
+    let imageUrl=el("imageUrl").value.trim()||null;
+    if(selectedPhoto)imageUrl=await uploadProductPhoto(selectedPhoto);
+    if(!imageUrl&&!selectedPhoto)throw new Error("Please choose a product photograph from your computer or enter a product photo URL before saving.");
+    const row={name:el("name").value.trim(),category_id:el("category").value,price:Number(el("price").value),unit:el("unit").value.trim(),emoji:"",green_label_certified:el("certified").checked,description:el("desc").value.trim(),image_url:imageUrl};
+    const result=editId?await db.from("products").update(row).eq("id",editId):await db.from("products").insert(row);
+    if(result.error)throw result.error;
+    clearForm();showStatus("adminStatus","Product saved. Photograph uploaded to Supabase Storage and linked to the product. Customers will see it when they refresh the catalogue.");await loadData();
+  }catch(error){showStatus("adminStatus",error.message||"Could not save product or upload photo.",true)}
+  finally{saveButton.disabled=false;saveButton.textContent=editId?"Save changes":"Add product"}
+});
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;editId=id;el("name").value=p.name;el("category").value=p.category_id;el("price").value=p.price;el("unit").value=p.unit;el("certified").checked=p.green_label_certified;el("desc").value=p.description;el("imageUrl").value=p.image_url||"";selectedPhoto=null;el("photoFile").value="";if(p.image_url){el("photoPreview").src=p.image_url;el("photoPreviewNote").textContent="Current saved photograph (choose a new file to replace it).";el("photoPreviewWrap").style.display="block"}else{el("photoPreviewWrap").style.display="none"}el("formTitle").textContent="Edit product";el("saveBtn").textContent="Save changes";scrollTo({top:0,behavior:"smooth"})}
+function clearForm(){el("productForm").reset();selectedPhoto=null;el("photoPreviewWrap").style.display="none";editId=null;el("formTitle").textContent="Add product";el("saveBtn").textContent="Add product"}el("clearForm").onclick=clearForm;
+async function deleteProduct(id,name){if(!confirm("Permanently delete "+name+"?"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)return showStatus("adminStatus",error.message,true);await loadData()}
+async function toggleActive(id,active){const {error}=await db.from("products").update({active:!active}).eq("id",id);if(error)return showStatus("adminStatus",error.message,true);await loadData()}
+el("categoryForm").addEventListener("submit",async e=>{e.preventDefault();const {error}=await db.from("categories").insert({name:el("newCategory").value.trim(),emoji:el("categoryEmoji").value.trim()||"🧺"});if(error)return showStatus("adminStatus",error.message,true);el("categoryForm").reset();el("categoryEmoji").value="🧺";await loadData();showStatus("adminStatus","Category added to shared database.")});
+async function deleteCategory(id,name){if(!confirm("Delete category "+name+"? It must have no products assigned."))return;const {error}=await db.from("categories").delete().eq("id",id);if(error)return showStatus("adminStatus",error.message,true);await loadData()}
+el("reloadBtn").onclick=loadData;checkSession();
+</script></body></html>
